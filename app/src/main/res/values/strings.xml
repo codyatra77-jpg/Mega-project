@@ -1,0 +1,6 @@
+<resources>
+    <string name="app_name">Helox</string>
+    <string name="tap_hint">Tap the button to begin</string>
+    <string name="tap_me">Tap me</string>
+    <string name="tap_format">Taps: %1$d</string>
+</resources>
