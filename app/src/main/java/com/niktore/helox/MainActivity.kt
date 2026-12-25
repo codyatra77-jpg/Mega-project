@@ -1,25 +1,39 @@
 package com.niktore.helox
 
-import android.app.Activity
 import android.os.Bundle
-import android.widget.Button
-import android.widget.TextView
+import androidx.appcompat.app.AppCompatActivity
+import androidx.fragment.app.Fragment
+import androidx.viewpager2.adapter.FragmentStateAdapter
+import com.google.android.material.tabs.TabLayoutMediator
+import com.niktore.helox.databinding.ActivityMainV2Binding
+import com.niktore.helox.ui.StopwatchFragment
+import com.niktore.helox.ui.TimerFragment
 
-class MainActivity : Activity() {
-    private var taps = 0
+class MainActivity : AppCompatActivity() {
+    private lateinit var binding: com.niktore.helox.databinding.ActivityMainBinding
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
-        setContentView(R.layout.activity_main)
+        binding = com.niktore.helox.databinding.ActivityMainBinding.inflate(layoutInflater)
+        setContentView(binding.root)
 
-        val title = findViewById<TextView>(R.id.title)
-        val counter = findViewById<TextView>(R.id.counter)
-        val button = findViewById<Button>(R.id.action)
-
-        title.text = getString(R.string.app_name)
-        button.setOnClickListener {
-            taps++
-            counter.text = getString(R.string.tap_format, taps)
+        val adapter = object : FragmentStateAdapter(this) {
+            override fun getItemCount(): Int = 2
+            override fun createFragment(position: Int): Fragment {
+                return when (position) {
+                    0 -> StopwatchFragment()
+                    else -> TimerFragment()
+                }
+            }
         }
+
+        binding.viewPager.adapter = adapter
+
+        TabLayoutMediator(binding.tabLayout, binding.viewPager) { tab, position ->
+            tab.text = when (position) {
+                0 -> "Stopwatch"
+                else -> "Timer"
+            }
+        }.attach()
     }
 }
