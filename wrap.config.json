@@ -1,0 +1,9 @@
+{
+  "appName": "Alex",
+  "packageName": "com.niktore.alex",
+  "startUrl": "www.odoo.com",
+  "display": "standalone",
+  "orientation": "portrait",
+  "themeColor": "#0B0D14",
+  "minSdk": 29
+}
