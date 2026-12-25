@@ -1,0 +1,25 @@
+name: NiktoreIDE Web Build
+
+on:
+  workflow_dispatch:
+    inputs:
+      target:
+        description: 'Build target'
+        required: false
+        default: 'apk'
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Package the web app
+        run: |
+          mkdir -p dist
+          zip -r dist/web-static.zip . -x ".git/*" ".github/*" "dist/*"
+      - name: Upload artifacts
+        uses: actions/upload-artifact@v4
+        with:
+          name: niktore-artifacts
+          if-no-files-found: error
+          path: dist/web-static.zip
