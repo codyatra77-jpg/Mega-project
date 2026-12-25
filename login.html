@@ -1,0 +1,27 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Login · Alex</title>
+  <link rel="stylesheet" href="style.css" />
+  <link rel="stylesheet" href="styles.css" />
+  <style>
+    body { display: grid; place-items: center; min-height: 100vh; }
+    .screen { width: min(420px, 92vw); background: #141826; border: 1px solid #222A42; border-radius: 20px; padding: 24px; }
+    .screen h1 { font-size: 26px; margin: 0 0 16px; }
+    .screen input { width: 100%; padding: 12px 14px; border-radius: 12px; border: 1px solid #2A3350; background: #0B0D14; color: #EEF1FA; }
+    .screen button { width: 100%; margin-top: 14px; background: #7C5CFF; color: #fff; border: 0; padding: 13px; border-radius: 12px; font-weight: 600; }
+  </style>
+</head>
+<body>
+  <main class="screen">
+    <h1>Login</h1>
+    <input id="input" placeholder="Login input" />
+    <button id="continue">Continue</button>
+  </main>
+  <script>
+    document.getElementById('continue').addEventListener('click', () => { console.log('continue', document.getElementById('input').value); });
+  </script>
+</body>
+</html>
