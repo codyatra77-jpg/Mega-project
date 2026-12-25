@@ -1,6 +1,11 @@
 <resources>
     <string name="app_name">Helox</string>
-    <string name="tap_hint">Tap the button to begin</string>
-    <string name="tap_me">Tap me</string>
-    <string name="tap_format">Taps: %1$d</string>
+    <string name="stopwatch">Stopwatch</string>
+    <string name="timer">Timer</string>
+    <string name="start">Start</string>
+    <string name="pause">Pause</string>
+    <string name="resume">Resume</string>
+    <string name="reset">Reset</string>
+    <string name="lap">Lap</string>
+    <string name="time_zero">00:00:00</string>
 </resources>
