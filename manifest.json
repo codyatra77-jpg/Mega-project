@@ -1,0 +1,8 @@
+{
+  "name": "Alex",
+  "short_name": "alex",
+  "start_url": "./index.html",
+  "display": "standalone",
+  "background_color": "#0B0D14",
+  "theme_color": "#0B0D14"
+}
